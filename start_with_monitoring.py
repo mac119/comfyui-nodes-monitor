@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 ComfyUI 启动脚本 - 带资源监控
 自动应用执行引擎补丁，实现全局节点监控
@@ -53,4 +54,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

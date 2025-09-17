@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 运行ComfyUI并手动应用监控
 最简单的解决方案
@@ -82,4 +83,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

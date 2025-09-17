@@ -23,50 +23,6 @@ from comfy_execution.progress import get_progress_state
 from comfy_execution.utils import get_executing_context
 from comfy_api import feature_flags
 
-
-# 直接集成监控
-try:
-    from custom_nodes.enhanced_monitor import get_enhanced_monitor
-    from custom_nodes.correct_patch import apply_patch
-    
-    # 应用补丁
-    if apply_patch():
-        monitor = get_enhanced_monitor()
-        monitor.enable()
-        print("🔍 直接集成监控已启用")
-        print(f"📁 监控日志目录: {monitor.log_dir}")
-        
-        # 全局监控器
-        global_monitor = monitor
-    else:
-        print("⚠️  直接集成监控启用失败")
-        global_monitor = None
-except Exception as e:
-    print(f"⚠️  直接集成监控设置失败: {e}")
-    global_monitor = None
-
-
-# 直接集成监控
-try:
-    from custom_nodes.enhanced_monitor import get_enhanced_monitor
-    from custom_nodes.correct_patch import apply_patch
-    
-    # 应用补丁
-    if apply_patch():
-        monitor = get_enhanced_monitor()
-        monitor.enable()
-        print("🔍 直接集成监控已启用")
-        print(f"📁 监控日志目录: {monitor.log_dir}")
-        
-        # 全局监控器
-        global_monitor = monitor
-    else:
-        print("⚠️  直接集成监控启用失败")
-        global_monitor = None
-except Exception as e:
-    print(f"⚠️  直接集成监控设置失败: {e}")
-    global_monitor = None
-
 if __name__ == "__main__":
     #NOTE: These do not do anything on core ComfyUI, they are for custom nodes.
     os.environ['HF_HUB_DISABLE_TELEMETRY'] = '1'
@@ -361,6 +317,13 @@ def start_comfyui(asyncio_loop=None):
     except Exception as e:
         print(f"⚠️  增强版资源监控设置失败: {e}")
     
+    # 启动UI执行时间显示
+    try:
+        import custom_nodes.simple_ui_duration_fix
+        print("⏱️  简单UI节点执行时间显示已启用")
+    except Exception as e:
+        print(f"⚠️  UI执行时间显示设置失败: {e}")
+    
     if args.temp_directory:
         temp_dir = os.path.join(os.path.abspath(args.temp_directory), "temp")
         logging.info(f"Setting temp directory to: {temp_dir}")
@@ -434,4 +397,3 @@ if __name__ == "__main__":
         logging.info("\nStopped server")
 
     cleanup_temp()
-
