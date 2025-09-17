@@ -317,6 +317,13 @@ def start_comfyui(asyncio_loop=None):
     except Exception as e:
         print(f"⚠️  增强版资源监控设置失败: {e}")
     
+    # 启动UI执行时间显示
+    try:
+        import custom_nodes.simple_ui_duration_fix
+        print("⏱️  简单UI节点执行时间显示已启用")
+    except Exception as e:
+        print(f"⚠️  UI执行时间显示设置失败: {e}")
+    
     if args.temp_directory:
         temp_dir = os.path.join(os.path.abspath(args.temp_directory), "temp")
         logging.info(f"Setting temp directory to: {temp_dir}")
